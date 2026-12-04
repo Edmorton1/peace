@@ -11,6 +11,7 @@ public partial class Form1 : System.Windows.Forms.Form
         Text = "Действия после получения патента";
         ClientSize = new Size(460, 160);
         StartPosition = FormStartPosition.CenterScreen;
+
         var panel = new FlowLayoutPanel
         {
             Dock = DockStyle.Fill,
@@ -18,19 +19,23 @@ public partial class Form1 : System.Windows.Forms.Form
             FlowDirection = FlowDirection.TopDown,
             WrapContents = false
         };
+
         panel.Controls.Add(new Label { Text = "Выберите действие", AutoSize = true });
         var formButton = new Button { Text = "Заполнить анкету", AutoSize = true };
         var roadmapButton = new Button { Text = "Открыть дорожную карту", AutoSize = true };
+
         formButton.Click += (_, _) => RunAction(() =>
         {
             using var form = new FormView(controller, controller.GetForm());
             form.ShowDialog(this);
         });
+
         roadmapButton.Click += (_, _) => RunAction(() =>
         {
             using var form = new RoadmapForm(controller.OpenRoadmap());
             form.ShowDialog(this);
         });
+
         panel.Controls.Add(formButton);
         panel.Controls.Add(roadmapButton);
         Controls.Add(panel);
