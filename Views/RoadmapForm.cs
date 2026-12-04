@@ -12,17 +12,20 @@ public class RoadmapForm : System.Windows.Forms.Form
         ClientSize = new Size(780, 350);
         MinimumSize = new Size(620, 300);
         StartPosition = FormStartPosition.CenterParent;
+
         var table = new TableLayoutPanel { Dock = DockStyle.Fill, Padding = new Padding(10), RowCount = 3, ColumnCount = 1 };
         table.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100));
         table.RowStyles.Add(new RowStyle(SizeType.AutoSize));
         table.RowStyles.Add(new RowStyle(SizeType.Percent, 100));
         table.RowStyles.Add(new RowStyle(SizeType.AutoSize));
+
         table.Controls.Add(new Label
         {
             Text = $"Анкета: {roadmap.Form.FullName}\nДействия и сроки - учебные заглушки.",
             AutoSize = true,
             Margin = new Padding(3, 3, 3, 10)
         }, 0, 0);
+
         var grid = new DataGridView
         {
             Dock = DockStyle.Fill,
@@ -34,6 +37,7 @@ public class RoadmapForm : System.Windows.Forms.Form
             AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.AllCells,
             SelectionMode = DataGridViewSelectionMode.FullRowSelect
         };
+
         grid.Columns.Add(new DataGridViewTextBoxColumn
         {
             HeaderText = "Действие",
@@ -41,11 +45,15 @@ public class RoadmapForm : System.Windows.Forms.Form
             DefaultCellStyle = new DataGridViewCellStyle { WrapMode = DataGridViewTriState.True }
         });
         grid.Columns.Add(new DataGridViewTextBoxColumn { HeaderText = "Срок", Width = 120 });
+
         foreach (var step in roadmap.Steps)
             grid.Rows.Add(step.Description, step.Deadline?.ToString("dd.MM.yyyy") ?? "Не задан");
+
         table.Controls.Add(grid, 0, 1);
+
         var close = new Button { Text = "Закрыть", AutoSize = true, DialogResult = DialogResult.Cancel };
         table.Controls.Add(close, 0, 2);
+
         CancelButton = close;
         Controls.Add(table);
     }

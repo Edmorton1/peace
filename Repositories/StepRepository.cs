@@ -4,9 +4,14 @@ using App.Models;
 
 namespace App.Repositories;
 
+public record StepRule(
+    Func<DateTime, DateTime>? Offset,
+    string Description,
+    Func<Form, bool> Filter
+);
+
 public class StepRepository
 {
-    // Offset задаёт срок от даты выдачи патента; null - шаг без срока.
     private static readonly StepRule[] Rules =
     [
         new(
@@ -45,8 +50,12 @@ public class StepRepository
 
     public bool Filter(StepRule rule, Form formData) => rule.Filter(formData);
 
-    public DateTime? DateCalc(StepRule rule, Form formData) =>
-        rule.Offset is null ? null : rule.Offset(formData.Patent.IssueDate!.Value.Date);
-}
+    public DateTime? DateCalc(StepRule rule, Form formData)
+    {
+        if (rule.Offset is null)
+            return null;
 
-public record StepRule(Func<DateTime, DateTime>? Offset, string Description, Func<Form, bool> Filter);
+        var issueDate = formData.Patent.IssueDate!.Value.Date;
+        return rule.Offset(issueDate);
+    }
+}
