@@ -21,7 +21,9 @@ public class RoadmapForm : System.Windows.Forms.Form
 
         table.Controls.Add(new Label
         {
-            Text = $"Анкета: {roadmap.Form.FullName}\nДействия и сроки - учебные заглушки.",
+            Text = roadmap.Steps.Count == 0
+                ? $"Анкета: {roadmap.Form.FullName}\nДля указанных данных шагов нет."
+                : $"Анкета: {roadmap.Form.FullName}",
             AutoSize = true,
             Margin = new Padding(3, 3, 3, 10)
         }, 0, 0);

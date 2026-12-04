@@ -15,34 +15,14 @@ public class StepRepository
     private static readonly StepRule[] Rules =
     [
         new(
-            null,
-            "Получить патент (заглушка).",
-            form => !form.Patent.HasPatent
-        ),
-        new(
-            date => date.AddDays(7),
-            "Проверить данные полученного патента (заглушка).",
-            form => form.Patent.HasPatent
-        ),
-        new(
             date => date.AddMonths(2),
-            "Заключить трудовой договор или договор ГПХ (заглушка).",
+            "Трудоустройство: заключите трудовой договор или договор ГПХ в течение 2 месяцев с даты выдачи патента.",
             form => form.Patent.HasPatent && !form.Contract.HasContract
         ),
         new(
             date => date.AddMonths(2),
-            "Подготовить сведения о трудовом договоре (заглушка).",
-            form => form.Patent.HasPatent && form.Contract.Type == ContractType.Employment
-        ),
-        new(
-            date => date.AddMonths(2),
-            "Подготовить сведения о договоре ГПХ (заглушка).",
-            form => form.Patent.HasPatent && form.Contract.Type == ContractType.CivilLaw
-        ),
-        new(
-            date => date.AddMonths(1),
-            "Проверить следующий платёж по патенту (заглушка).",
-            form => form.Patent.HasPatent
+            "Уведомление МВД об осуществлении трудовой деятельности: после заключения договора направьте уведомление с копией договора в территориальный орган МВД через Госуслуги или по почте, не позднее 2 месяцев с даты выдачи патента.",
+            form => form.Patent.HasPatent && form.Contract.HasContract
         )
     ];
 
