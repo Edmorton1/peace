@@ -9,12 +9,13 @@ classDiagram
         +AppController(repository: FormRepository, service: AppService)
         +GetForm() Form?
         +SaveForm(formData: Form)
-        +OpenRoadmap() Roadmap
+        +OpenRoadmap() RoadMap
     }
 
     class AppService {
         +Validate(formData: Form)$
-        +CreateRoadmap(formData: Form) Roadmap$
+        +CreateRoadmap(formData: Form) RoadMap
+        -CreateSteps(formData: Form) Step Collection
     }
 
     class FormRepository {
@@ -46,37 +47,43 @@ classDiagram
         CivilLaw
     }
 
-    class Roadmap {
+    class RoadMap {
         +Form: Form
-        +Steps: RoadmapStep Collection
+        +Steps: Step Collection
     }
 
-    class RoadmapSteps {
-        <<static>>
-        -Steps: ValueTuple[]$
-        +CreateSteps(formData: Form) RoadmapStep Collection$
+    class StepRepository {
+        -Rules: StepRule[]$
+        +GetRules() StepRule Collection
+        +Filter(rule: StepRule, formData: Form) Boolean
+        +DateCalc(rule: StepRule, formData: Form) Date?
     }
 
-    note for RoadmapSteps "Steps - массив кортежей с полями:<br/>Offset: Date → Date - расчёт срока от даты патента<br/>Description: String - описание шага<br/>Filter: Form → Boolean - условие включения шага"
+    class StepRule {
+        +Offset: Date → Date
+        +Description: String
+        +Filter: Form → Boolean
+    }
 
-    class RoadmapStep {
+    class Step {
         +Description: String
         +Deadline: Date?
     }
 
 
     AppController --> FormRepository
-    AppController ..> AppService
+    AppController --> AppService
     AppService ..> Form
-    AppService ..> Roadmap
-    AppService ..> RoadmapSteps
-    RoadmapSteps ..> Form
-    RoadmapSteps ..> RoadmapStep
+    AppService ..> RoadMap
+    AppService ..> StepRepository
+    AppService ..> Step
+    StepRepository ..> Form
+    StepRepository --> StepRule
 
     FormRepository --> Form
     Form --> Patent
     Form --> Contract
     Contract --> ContractType
-    Roadmap --> Form
-    Roadmap *-- RoadmapStep
+    RoadMap --> Form
+    RoadMap *-- Step
 ```

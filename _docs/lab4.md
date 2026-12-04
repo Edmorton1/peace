@@ -37,29 +37,33 @@ sequenceDiagram
     participant AppController
     participant FormRepository
     participant AppService
-    participant Roadmap
-    participant RoadmapSteps
-    participant RoadmapStep
-    ИностранныйГражданин->>AppController: OpenRoadmap()
+    participant RoadMap
+    participant StepRepository
+    participant Step
+    ИностранныйГражданин->>AppController: openRoadMap()
     AppController->>FormRepository: Get()
-    FormRepository-->>AppController: formData или null
+    FormRepository-->>AppController: return form
 
-    alt Анкета отсутствует
-        AppController-->>ИностранныйГражданин: InvalidOperationException: сначала сохраните анкету
+    alt Анкета не заполнена
+        AppController-->>ИностранныйГражданин: form Error
     end
 
-    AppController->>AppService: CreateRoadmap(formData)
-    AppService->>Roadmap: new Roadmap(), Form = formData
-    AppService->>RoadmapSteps: CreateSteps(formData)
-    Note over RoadmapSteps: Правила хранятся в Steps
-    loop Для каждого подходящего правила
-        RoadmapSteps->>RoadmapStep: new RoadmapStep()<br/>Задать Description и Deadline
-        RoadmapStep-->>RoadmapSteps: step
-        RoadmapSteps->>RoadmapSteps: steps.Add(step)
+    AppController->>AppService: CreateRoadmap(userForm)
+    AppService->>RoadMap: new RoadMap(), Form = formData
+    AppService->>AppService: createSteps(userForm)
+    AppService->>StepRepository: GetRules()
+    StepRepository-->>AppService: rules
+    loop Для каждого шага
+        AppService->>StepRepository: Filter(rule, userForm)
+        StepRepository-->>AppService: true/false
+        AppService->>StepRepository: DateCalc(rule, userForm)
+        StepRepository-->>AppService: deadline
+        AppService->>Step: new Step(description, deadline)
+        Step-->>AppService: step
+        AppService->>AppService: steps.Add(step)
     end
-    RoadmapSteps->>RoadmapSteps: Упорядочить steps по Deadline
-    RoadmapSteps-->>AppService: steps
-    AppService->>Roadmap: Steps = steps
+    AppService->>AppService: Упорядочить steps по Deadline
+    AppService->>RoadMap: Steps = steps
     AppService-->>AppController: roadmap
     AppController-->>ИностранныйГражданин: roadmap
 ```

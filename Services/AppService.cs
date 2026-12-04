@@ -1,4 +1,5 @@
 using App.Models;
+using App.Repositories;
 using Form = App.Models.Form;
 
 namespace App.Services;
@@ -21,12 +22,24 @@ public class AppService
             throw new ArgumentException("Дата патента не должна быть в будущем или старше двух месяцев.");
     }
 
-    public static Roadmap CreateRoadmap(Form formData)
+    public RoadMap CreateRoadmap(Form formData)
     {
-        return new Roadmap
+        var roadmap = new RoadMap { Form = formData };
+        roadmap.Steps = CreateSteps(formData);
+        return roadmap;
+    }
+
+    private List<Step> CreateSteps(Form formData)
+    {
+        var repository = new StepRepository();
+        var steps = new List<Step>();
+        foreach (var rule in repository.GetRules())
         {
-            Form = formData,
-            Steps = RoadmapSteps.CreateSteps(formData)
-        };
+            if (!repository.Filter(rule, formData)) continue;
+            var deadline = repository.DateCalc(rule, formData);
+            steps.Add(new Step(rule.Description, deadline));
+        }
+
+        return [.. steps.OrderBy(step => step.Deadline)];
     }
 }

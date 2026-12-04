@@ -1,7 +1,7 @@
 namespace App.Models;
 
-public class Roadmap
+public class RoadMap
 {
     public Form Form { get; set; } = new();
-    public List<RoadmapStep> Steps { get; set; } = [];
+    public List<Step> Steps { get; set; } = [];
 }

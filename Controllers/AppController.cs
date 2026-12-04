@@ -17,10 +17,10 @@ public class AppController(FormRepository repository, AppService service)
         repository.Save(formData);
     }
 
-    public Roadmap OpenRoadmap()
+    public RoadMap OpenRoadmap()
     {
         var formData = repository.Get()
             ?? throw new InvalidOperationException("Сначала заполните и сохраните анкету.");
-        return AppService.CreateRoadmap(formData);
+        return service.CreateRoadmap(formData);
     }
 }

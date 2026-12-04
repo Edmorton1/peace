@@ -5,7 +5,7 @@ namespace App.Views;
 
 public class RoadmapForm : System.Windows.Forms.Form
 {
-    public RoadmapForm(Roadmap roadmap)
+    public RoadmapForm(RoadMap roadmap)
     {
         AutoScaleMode = AutoScaleMode.Font;
         Text = "Дорожная карта";
